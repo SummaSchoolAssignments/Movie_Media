@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies - Movie Media</title>
+    <link rel="stylesheet" href="/styles/movies.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="/" class="logo">🎬 Movie Media</a>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/movies" class="active">Movies</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="page-header">
+        <h1>🎥 Movies Collection</h1>
+        <p>Explore our extensive library of movies</p>
+      </div>
+
+      <% if (movies.length > 0) { %>
+        <ul class="movies-grid">
+          <% movies.forEach(movie => { %>
+            <li class="movie-card">
+              <a href="/movies/show/<%= movie.id %>" class="movie-link">
+                <div class="movie-poster">
+                  <img src="<%= movie.poster %>" alt="<%= movie.title %> poster" loading="lazy">
+                </div>
+                <div class="movie-content">
+                  <h2 class="movie-title"><%= movie.title %></h2>
+                </div>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <div class="empty-state">
+          <div class="empty-state-icon">🎬</div>
+          <h2>No Movies Found</h2>
+          <p>There are currently no movies in the database.</p>
+          <a href="/" class="btn">Return Home</a>
+        </div>
+      <% } %>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Movie Media. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
