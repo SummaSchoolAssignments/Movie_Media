@@ -23,9 +23,11 @@ Deze info slaat hij op in de database en kan je zien in de fims sectie.
 - voer `npm run install:all` uit om al de dependencies te installeren.
 - om de client en server te starten kan je `npm run dev` uitvoeren.
 - Je kan de feature tests uitvoeren door `npm run test` uit te voeren.
->[!TIP] je kan ze ook individueel starten met `npm run dev:client` en `npm run dev:server`
+> [!TIP]
+> je kan ze ook individueel starten met `npm run dev:client` en `npm run dev:server`
 
->[!NOTE] er zit een test film in `/assets/new_kids_nitro(2011).mp4`
+> [!NOTE]
+> er zit een test film in `/assets/new_kids_nitro(2011).mp4`
 
 ![dbdiagram voorbeeld](assets/Movie_Database.png)
 
@@ -34,13 +36,15 @@ Deze info slaat hij op in de database en kan je zien in de fims sectie.
 kopieer het env voorbeeld van `/server/.env.example` in `/server/.env`
 
 voer hier je database `gebruikersnaam` `wachtwoord` `databasehost` en `databasenaam` in 
->[!IMPORTANT] de server draait op een mysql database
+> [!IMPORTANT]
+> de server draait op een mysql database
 
 maak een account aan op https://www.themoviedb.org/login en kopieer de api key van https://www.themoviedb.org/settings/api in je .env
 
 ### Applicatie Starten
 
->[!IMPORTANT] Server runt op http://localhost:3000 en de client runt op http://localhost:5173.
+> [!IMPORTANT]
+> Server runt op http://localhost:3000 en de client runt op http://localhost:5173.
 > om de UI versie te testen open je de client (http://localhost:5173)
 
 
