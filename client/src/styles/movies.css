@@ -1,0 +1,354 @@
+:root {
+  --bg-primary: #0a0e27;
+  --bg-secondary: #151b3d;
+  --bg-card: #1a2238;
+  --accent-primary: #6366f1;
+  --accent-secondary: #8b5cf6;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #2d3748;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+.movies-page .container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  flex: 1;
+  width: 80%;
+}
+
+.page-header {
+  margin-bottom: 3rem;
+  text-align: center;
+  animation: fadeInUp 0.8s ease;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--text-primary), var(--accent-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-header p {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+}
+
+.page-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin: -1.5rem 0 1.5rem;
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-edit {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.btn-delete {
+  background: #dc2626;
+}
+
+.btn-delete:hover {
+  background: #b91c1c;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.45);
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.movie-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.8s ease;
+  position: relative;
+}
+
+.movie-card-editing {
+  animation: shake 0.25s ease-in-out infinite;
+}
+
+.movie-card-editing:nth-child(2n) {
+  animation-duration: 0.26s;
+  animation-delay: -0.05s;
+}
+
+.movie-card-editing:nth-child(3n) {
+  animation-duration: 0.3s;
+  animation-delay: -0.12s;
+}
+
+.movie-card-editing:nth-child(4n) {
+  animation-duration: 0.27s;
+  animation-delay: -0.08s;
+}
+
+.movie-card-selected {
+  border-color: #22c55e;
+  box-shadow:
+    0 0 0 2px rgba(34, 197, 94, 0.35),
+    0 18px 35px var(--shadow);
+}
+
+.movie-card:not(.template)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.movie-card.template {
+  border: 2px dashed rgba(99, 102, 241, 0.45);
+  background: linear-gradient(145deg, rgba(26, 34, 56, 0.9), rgba(21, 27, 61, 0.95));
+}
+
+.movie-card:not(.template):hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px var(--shadow);
+  border-color: var(--accent-primary);
+}
+
+.movie-card.template:hover {
+  transform: translateY(-6px);
+  border-color: rgba(99, 102, 241, 0.85);
+  box-shadow: 0 16px 32px rgba(99, 102, 241, 0.25);
+}
+
+.movie-card:hover::before {
+  transform: scaleX(1);
+}
+
+.movie-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.movie-select-button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+}
+
+.movie-selection-indicator {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 0.45rem;
+  border: 2px solid #22c55e;
+  background: rgba(10, 14, 39, 0.95);
+  color: #22c55e;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.movie-poster {
+  width: 100%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.movie-poster::before {
+  content: "🎬";
+  position: absolute;
+  font-size: 4rem;
+  opacity: 0.2;
+  z-index: 0;
+}
+
+.movie-card.template .movie-poster {
+  background: radial-gradient(circle at 25% 20%, rgba(99, 102, 241, 0.28), transparent 55%), radial-gradient(circle at 80% 75%, rgba(139, 92, 246, 0.26), transparent 52%), linear-gradient(160deg, #121938 0%, #1a2348 100%);
+}
+
+.movie-card.template .movie-poster::before {
+  content: "";
+}
+
+.plus-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  transform: translate(-50%, -50%);
+}
+
+.plus-shape {
+  fill: transparent;
+  stroke: rgba(99, 102, 241, 0.45);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+
+  stroke-linejoin: round;
+}
+
+.movie-card.template:hover .plus-shape {
+  stroke: rgba(99, 102, 241, 0.85);
+}
+
+.movie-card.template .movie-content {
+  padding-top: 1rem;
+}
+
+.movie-card.template .movie-title {
+  text-align: center;
+  letter-spacing: 0.01em;
+  font-size: 0.95rem;
+}
+
+.movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.movie-poster img[src*="placeholder"] {
+  opacity: 0;
+}
+
+.movie-card:hover .movie-poster img {
+  transform: scale(1.05);
+}
+
+.movie-content {
+  padding: 0.8rem;
+}
+
+.movie-title {
+  font-size: 0.9rem;
+  margin-bottom: 0;
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loading {
+  text-align: center;
+  padding: 4rem 2rem;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  animation: fadeInUp 0.8s ease;
+}
+
+.empty-state-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty-state h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.empty-state p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0% {
+    transform: rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: rotate(2deg) scale(1.02);
+  }
+  100% {
+    transform: rotate(-2deg) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .page-actions {
+    margin: 0 0 1.5rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .movies-grid {
+    grid-template-columns: 1fr;
+  }
+}
